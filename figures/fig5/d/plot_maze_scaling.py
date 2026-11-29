@@ -8,14 +8,17 @@ R  = 1.0
 
 # One list of trial values per maze size.
 # Add more entries here as you collect the remaining runs.
+
 raw_data = {
     4: [13911, 16804, 22685, 18771, 14038],
     25:  [49050, 50387, 40305, 29497, 41081], # 34680
     100: [103190, 118197, 113178, 128281, 117503], # 138170
     400: [720429, 503865, 631420, 567655, 392383], # 635820
     900: [2196953, 2222580, 3315073, 3452369, 5826395], # 2645760
+    1225: [865693, 1119207, 1536524, 1552937, 2203070],  # G=35
     # 1600: [],
 }
+
 
 # ── New runs from Snellius ────────────────────────────────────────────────────
 # Copy maze_results.txt (written by snellius_extra_runs.sh) next to this script,
@@ -56,7 +59,7 @@ y_fit = 10**intercept * x_fit**exponent
 
 fig, ax = plt.subplots(figsize=(6, 6))
 ax.plot(x_fit, y_fit, '--', color='steelblue', alpha=0.5,
-        label=f'$t^*$ ∝ $N^{{{exponent:.2f}}}$')
+        label=f'$t^*$ ∝ $C^{{{exponent:.2f}}}$')
 ax.errorbar(sizes, means, yerr=stds, fmt='o', markersize=8,
             color='steelblue', capsize=4,) # label='mean ± std'
 
@@ -73,8 +76,8 @@ ax.set_yscale('log')
 #ax.set_xticklabels([str(s) for s in sizes])
 ax.xaxis.set_minor_formatter(ticker.NullFormatter())
 ax.set_ylim(100, 1000000)
-ax.set_xlabel('Maze Area (# Cells)',fontsize=18)
-ax.set_ylabel(r'Time to Target  ($t^* = t\, v_0 / r$)',fontsize=18)
+ax.set_xlabel('Maze Area ($C$)',fontsize=18)
+ax.set_ylabel(r'Time to Target  ($r/v_0$)',fontsize=18)
 #ax.set_title(r'Time to Reach Goal vs Maze Area ($t^* = t\, v_0 / r$)')
 ax.legend(fontsize=16)
 
