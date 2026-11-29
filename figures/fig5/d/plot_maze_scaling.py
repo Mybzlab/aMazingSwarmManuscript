@@ -59,7 +59,7 @@ y_fit = 10**intercept * x_fit**exponent
 
 fig, ax = plt.subplots(figsize=(6, 6))
 ax.plot(x_fit, y_fit, '--', color='steelblue', alpha=0.5,
-        label=f'$t^*$ ∝ $C^{{{exponent:.2f}}}$')
+        label=f'$\propto C^{{{exponent:.2f}}}$')
 ax.errorbar(sizes, means, yerr=stds, fmt='o', markersize=8,
             color='steelblue', capsize=4,) # label='mean ± std'
 
